@@ -1,3 +1,4 @@
+mcdreforged/mcdreforged-temurin:latest-slim-extra
 mcdreforged/mcdreforged-temurin
 nginx
 sapmachine
