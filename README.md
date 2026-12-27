@@ -60,8 +60,7 @@ shrimp-images 即 ALIYUN_NAME_SPACE(阿里云命名空间)<br>
 alpine 即 阿里云中显示的镜像名<br>
 
 ### 多架构
-需要在images.txt中用 --platform=xxxxx手动指定镜像架构
-指定后的架构会以前缀的形式放在镜像名字前面
+默认同步完整的多架构清单。只需要一种架构时，在镜像后加 `--platform=linux/amd64` 或 `--platform linux/arm64`。目标名称保持原有规则，每个目标标签只指定一种架构。同步和跳过都按所选平台的 digest 判断。
 ![](doc/多架构.png)
 
 ### 镜像重名
