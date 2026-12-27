@@ -25,7 +25,22 @@ sync_image() {
     target="$ALIYUN_REGISTRY/$ALIYUN_NAME_SPACE/$name"
     skopeo inspect --raw "docker://$image" > "$tmp/source" || return 1
     digest=$(skopeo manifest-digest "$tmp/source") || return 1
-    if [[ -n $platform ]]; then
+    if [[ -z $platform ]]; then
+        # ACR rejects some BuildKit attestations. Keep every runnable platform.
+        local single
+        single=$(jq -r '
+            select((.manifests | length) > 1) |
+            [.manifests[] | select(.annotations["vnd.docker.reference.type"] != "attestation-manifest")] |
+            select(length == 1) | .[0] |
+            select(.platform.os and .platform.architecture and
+                   .platform.os != "unknown" and .platform.architecture != "unknown") |
+            .digest // empty
+        ' "$tmp/source") || return 1
+        if [[ -n $single ]]; then
+            mode=()
+            digest=$single
+        fi
+    else
         mode=()
         if jq -e '.manifests' "$tmp/source" >/dev/null; then
             digest=$(jq -er --arg platform "$platform" '
