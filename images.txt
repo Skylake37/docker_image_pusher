@@ -1,5 +1,5 @@
-mcdreforged/mcdreforged-temurin:latest-slim-extra --platform=linux/amd64
-mcdreforged/mcdreforged-temurin --platform=linux/amd64
+mcdreforged/mcdreforged-temurin:latest-slim-extra
+mcdreforged/mcdreforged-temurin
 nginx
 sapmachine
-vllm/vllm-openai:v0.35.0 --platform=linux/amd64
+vllm/vllm-openai:v0.35.0
